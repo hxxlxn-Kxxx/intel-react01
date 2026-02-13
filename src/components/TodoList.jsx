@@ -30,8 +30,16 @@ function TodoItem({ todo, isDoneToggle, deleteTodo }) {
 }
 
 function TodoList() {
-  const [todos, setTodos] = useState([]);
   const [todoValue, setTodoValue] = useState("");
+
+  const [todos, setTodos] = useState(() => {
+    const saved = localStorage.getItem("todos");
+    return saved ? JSON.parse(saved) : [];
+  });
+  useEffect(() => {
+    localStorage.setItem("todos", JSON.stringify(todos));
+  }, [todos]);
+
   const addTodo = () => {
     if (!todoValue.trim()) return;
 
